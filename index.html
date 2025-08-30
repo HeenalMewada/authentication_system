@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Authentication System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Registration Form -->
+    <div class="form_container">
+        <div class="image_section">
+            <img src="" alt="registration" id="register_image" style="width: 100%;">
+
+            <!-- <div class="bg-text">
+            <h1>Welcome Page</h1>
+            <h2>Signin for Access..</h2></div> -->
+        </div>
+        <div class="form_section">
+            <form action="" onsubmit="return validate_password(event)" id="register_form">
+                <fieldset>
+                    <h1>Create Account</h1><br><br>
+
+
+                    <label for="email">Enter Your Email Id</label><br>
+                    <div class="input_icon">
+                        <input type="email" name="email" id="email">
+                        <i class="fa-regular fa-envelope"></i>
+                    </div>
+
+                    <br>
+
+                    <label for="reg_username">Enter Your Username</label><br>
+                    <div class="input_icon">
+                        <input type="text" name="username" id="reg_username">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <br>
+                    <div class="input_icon">
+                        <label for="reg_password">Create a Password</label><br>
+                        <input type="password" name="reg_password" id="reg_password" oninput="password_pattern(event)">
+                        <i class="fa-solid fa-lock"></i>
+                        <p onclick="toggle_emoji(event)"
+                            style="position: absolute;right:50px;top:23px;cursor: pointer;font-size: 25px;"
+                            id="toggleBtn">
+                            🙈</p>
+                    </div>
+
+                    <br>
+
+                    <div class="input_icon">
+                        <label for="c_password">Confirm your Password</label><br>
+                        <input type="password" name="c_password" id="c_password">
+                        <i class="fa-solid fa-lock"></i>
+                        <p onclick="toggleconfirm_emoji(event)"
+                            style="position: absolute;right:50px;top:23px;cursor: pointer;font-size: 25px;"
+                            id="toggleconfirm_Btn">🙈</p>
+                    </div>
+
+                    <br>
+
+                    <!-- <input type="checkbox" name="term_condition" id="term_condition">
+                    <label for="term_condition">I agree to the terms and condtions</label>
+ -->
+
+                    <div id="register_message"></div> <br> <br>
+                    <button id="registerBtn" type="submit">Register Your Self</button><br><br>
+                    <p>Already have an account? <a href="#" onclick="showLogin()">Signin</a></p>
+
+
+
+                </fieldset>
+
+            </form>
+        </div>
+    </div>
+
+    <!-- Login Form -->
+    <div class="form_container">
+        <div class="image_section">
+            <img src="" alt="" id="login_image" alt="login">
+        </div>
+        <div class="form_section">
+            <form action="" onsubmit="return login_form(event)" id="login_form">
+                <fieldset>
+                    <h1>Login Form</h1><br><br>
+
+                    <label for="login_username">Enter Your Username</label><br>
+                    <div class="input_icon">
+                        <input type="text" name="login_username" id="login_username">
+                        <i class="fa-regular fa-user"></i>
+                    </div>
+                    <br><br>
+
+                    <label for="login_password">Enter your Password</label><br>
+                    <div class="input_icon">
+                        <input type="password" name="login_password" id="login_password">
+                        <i class="fa-solid fa-lock"></i>
+                        <p onclick="togglelogin_emoji(event)"
+                            style="position: absolute;right:10px;top:3px;cursor: pointer;" id="togglelogin_Btn">🙈</p>
+                    </div>
+                    <div id="login_message"></div>
+                    <br> <br>
+                    <button type="submit" id="loginBtn">Login</button><br><br>
+
+                    <p>Don't have an Account? <a href="" onclick="showRegister()">Signup</a></p>
+
+                </fieldset>
+            </form>
+        </div>
+    </div>
+    </div>
+
+
+</body>
+<script>
+
+
+    window.onload = function () {
+        showRegister();
+    };
+    function showRegister() {
+        document.getElementById('register_form').style.display = 'block';
+        document.getElementById('login_form').style.display = 'none';
+        document.getElementById("register_message").innerText = "";
+        document.getElementById("register_image").src = "./register.jpg"
+        document.getElementById("login_image").style.display = "none";
+
+
+
+    }
+
+    function showLogin() {
+        document.getElementById('register_form').style.display = 'none';
+        document.getElementById('login_form').style.display = 'block';
+        document.getElementById("login_message").innerText = "";
+        document.getElementById("login_image").src = "./login.jpg";
+        document.getElementById("register_image").style.display = "none";
+        document.getElementById("login_image").style.display = "block";
+
+
+    }
+
+
+
+    function validate_password(event) {
+        event.preventDefault();
+        let reg_username = document.getElementById("reg_username").value;
+        let reg_password = document.getElementById("reg_password").value;
+        let c_password = document.getElementById("c_password").value;
+        let email = document.getElementById("email").value;
+        let registerBtn = document.getElementById("registerBtn");
+        let register_message = document.getElementById("register_message");
+
+
+
+
+
+        if (reg_password !== c_password) {
+            register_message.innerText = "*password do not match";
+            register_message.style.color = "red";
+            return false;
+
+        } else {
+            //    register_message.innerText="";
+            let x = localStorage.setItem("reg_username", reg_username);
+            console.log(x);
+            let y = localStorage.setItem("reg_password", reg_password);
+            console.log(y);
+
+
+        }
+
+
+        if (!reg_username || !reg_password || !email) {
+            register_message.innerText = "*Please fill all the details";
+            register_message.style.color = "red";
+        } else {
+            register_message.innerText = "Registration successful! You can now login.";
+            register_message.style.color = "green";
+        }
+
+        // showLogin();
+        // return false;
+        //       if(term_condition.checked) {
+        //         register_message,innerText="";
+        //     }
+        //    else {
+        //     register_message.innerText="*Please agree with the terms and condition"
+        //     register_message.style.color="red";
+        //    }
+        // }
+
+        //    Login Form 
+    }
+
+    function login_form(event) {
+        event.preventDefault();
+        let login_username = document.getElementById("login_username").value;
+        let login_password = document.getElementById("login_password").value;
+        let login_message = document.getElementById("login_message");
+
+        const storedUsername = localStorage.getItem("reg_username");
+        const storedPassword = localStorage.getItem("reg_password");
+
+        if (!storedUsername || !storedPassword) {
+            login_message.innerText = "*No registered user. Please register first.";
+            login_message.style.color = "red";
+            return false;
+        }
+
+        if (storedUsername === login_username && storedPassword === login_password) {
+            login_message.innerText = "Login successfull!";
+            login_message.style.color = "green";
+        } else {
+            login_message.innerText = "*Invalid username or password.";
+            login_message.style.color = "red";
+        }
+
+
+
+    }
+
+    // toggle_emoji.addEventListener("click",()=>{
+    //   if(reg_password || c_password==="password"){
+    //     reg_password.type="text";
+    //     toggle_emoji.textContent="🙈"
+    //   }
+    // });
+
+    function toggle_emoji(event) {
+        let toggleBtn = document.getElementById("toggleBtn");
+        let reg_password = document.getElementById("reg_password");
+        if (reg_password.type === "password") {
+            reg_password.type = "text";
+            toggleBtn.textContent = "🙈";
+        } else {
+            reg_password.type = "password";
+            toggleBtn.textContent = "🐵";
+        }
+    }
+
+
+    function toggleconfirm_emoji(event) {
+        let toggleconfirm_Btn = document.getElementById("toggleconfirm_Btn");
+        let c_password = document.getElementById("c_password");
+        if (c_password.type === "password") {
+            c_password.type = "text";
+            toggleconfirm_Btn.textContent = "🙈";
+        } else {
+            c_password.type = "password";
+            toggleconfirm_Btn.textContent = "🐵";
+        }
+    }
+
+    function togglelogin_emoji(event) {
+        let togglelogin_Btn = document.getElementById("togglelogin_Btn");
+        let login_password = document.getElementById("login_password");
+        if (login_password.type === "password") {
+            login_password.type = "text";
+            togglelogin_Btn.textContent = "🙈";
+        } else {
+            login_password.type = "password";
+            togglelogin_Btn.textContent = "🐵";
+        }
+    }
+
+    //     function password_pattern(event){
+    //         let reg_password=document.getElementById("reg_password").value;
+    //        if (reg_password.length < 8) {
+    //     return "Password must be at least 8 characters long.";
+    //   }
+    //     }
+
+    function password_pattern(event) {
+        //   event.preventDefault(); // Prevent form from submitting
+
+        let reg_password = document.getElementById("reg_password").value;
+        let register_message = document.getElementById("register_message");
+
+
+        if (reg_password.length < 8) {
+            register_message.innerText = "Password must be at least 8 characters long.";
+            register_message.style.color = "red";
+
+            updateRegisterBtn()
+            return;
+        }
+
+        if (!/[A-Z]/.test(reg_password)) {
+            register_message.innerText = "Password must contain at least one uppercase letter.";
+            register_message.style.color = "red";
+            updateRegisterBtn()
+            return;
+        }
+
+        if (!/[a-z]/.test(reg_password)) {
+            register_message.innerText = "Password must contain at least one lowercase letter.";
+            register_message.style.color = "red";
+            updateRegisterBtn()
+            return;
+        }
+
+        if (!/\d/.test(reg_password)) {
+            register_message.innerText = "Password must contain at least one digit.";
+            register_message.style.color = "red";
+
+            updateRegisterBtn()
+            return;
+        }
+
+        if (!/[!@#$%^&*(),.?":{}|<>]/.test(reg_password)) {
+            register_message.innerText = "Password must contain at least one special character.";
+            register_message.style.color = "red";
+
+            updateRegisterBtn()
+            return;
+        }
+        register_message.innerText = "Password is valid!";
+        register_message.style.color = "green";
+        updateRegisterBtn()
+    }
+
+    function updateRegisterBtn() {
+        let reg_password = document.getElementById("reg_password").value;
+        let registerBtn = document.getElementById("registerBtn");
+        let isValidPassword = reg_password.length >= 8 &&
+        /[A-Z]/.test(reg_password) &&
+        /[a-z]/.test(reg_password) &&
+        /\d/.test(reg_password) &&
+        /[!@#$%^&*(),.?":{}|<>]/.test(reg_password);
+
+        if (isValidPassword) {
+            registerBtn.disabled = false;
+            registerBtn.style.backgroundColor = "blue";
+            registerBtn.style.cursor="pointer";
+
+        } else {
+            registerBtn.disabled = true;
+            registerBtn.style.backgroundColor = "gray";
+        }
+    }
+window.onload = function() {
+    showRegister();
+    // document.getElementById("registerBtn").disabled = true;
+    // document.getElementById("registerBtn").style.backgroundColor = "gray";
+    registerBtn.style.cursor="none";
+};
+
+</script>
+
+</html>
